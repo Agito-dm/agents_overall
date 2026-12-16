@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agents-overall"
+version = "0.1.0"
+description = "Educational AI agent with LangChain, LangGraph and LangSmith"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "langchain>=1,<2",
+    "langchain-core>=1,<2",
+    "langgraph>=1,<2",
+    "langsmith>=0.16,<1",
+    "langchain-google-genai>=4,<5",
+    "pydantic>=2,<3",
+    "python-dotenv>=1,<2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8,<10",
+    "ruff>=0.11,<1",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["--import-mode=importlib"]
+
+[tool.ruff]
+target-version = "py312"
+
+[tool.ruff.lint]
+extend-select = ["I", "ANN001", "ANN201"]
