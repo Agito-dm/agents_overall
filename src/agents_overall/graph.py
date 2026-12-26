@@ -3,7 +3,7 @@ from langchain_core.runnables import Runnable
 from langgraph.graph import END, START, StateGraph
 from langgraph.graph.state import CompiledStateGraph
 
-from agents_overall.nodes import create_decide_action_node
+from agents_overall.nodes import create_decide_action_node, execute_tool
 from agents_overall.schemas import AgentState
 
 
@@ -15,8 +15,11 @@ def build_graph(decision_model: Runnable) -> CompiledStateGraph:
         create_decide_action_node(decision_model),
     )
 
+    builder.add_node("execute_tool", execute_tool)
+
     builder.add_edge(START, "decide_action")
-    builder.add_edge("decide_action", END)
+    builder.add_edge("decide_action", "execute_tool")
+    builder.add_edge("execute_tool", END)
 
     return builder.compile()
 

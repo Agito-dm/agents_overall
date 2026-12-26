@@ -5,7 +5,7 @@ Educational AI agent built with LangChain, LangGraph, LangSmith and Gemini.
 ## Project status
 
 - [x] Day 1 — Agent skeleton and graph state
-- [ ] Day 2 — Tools and tool execution
+- [x] Day 2 - Tools and tool execution
 - [ ] Day 3 — Planning and graph orchestration
 - [ ] Day 4 — State and working memory
 - [ ] Day 5 — Guardrails and stopping logic
@@ -30,11 +30,17 @@ python main.py --goal "Calculate 125 multiplied by 8"
 
 ## Current architecture
 
-START → decide_action → END
+START → decide_action → execute_tool → END
 
-The agent receives a goal, selects the next action and updates the graph state.
+The agent receives a goal, selects a tool with structured
+arguments, executes it and stores the observation in the graph state.
 
-Tool execution is not implemented yet.
+Available tools:
+- calculator
+- read_local_file
+- text_search
+
+Multi-step execution is not implemented yet.
 
 ## Quality checks
 
